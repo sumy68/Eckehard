@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praxis Dr. Eckehard Jakob | Allgemeinmedizin Schweitenkirchen</title>
+<meta name="description" content="Facharzt für Allgemeinmedizin in Schweitenkirchen seit 1994. Persönliche Betreuung, Hausbesuche, breites Leistungsspektrum.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;1,300;1,700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAFAF7;--white:#fff;--black:#111;--green:#1A3D2B;--green2:#2D6A4F;--green-pale:#EBF4EF;--sand:#F0EDE6;--muted:#6B7280;--border:#E5E3DC;--radius:16px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--black);-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(250,250,247,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo img{width:36px;height:36px;border-radius:8px;object-fit:cover}
+.nav-logo-ph{width:36px;height:36px;border-radius:8px;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;font-family:'Fraunces',serif;font-weight:700}
+.nav-name{font-family:'Fraunces',serif;font-size:.95rem;font-weight:700;color:var(--black);line-height:1.1}
+.nav-name small{display:block;font-family:'Inter',sans-serif;font-size:.58rem;font-weight:400;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.nav-links{display:flex;gap:2px;list-style:none;align-items:center}
+.nav-links a{font-size:.8rem;color:var(--muted);text-decoration:none;padding:7px 13px;border-radius:8px;transition:all .15s}
+.nav-links a:hover{color:var(--black);background:var(--sand)}
+.nav-cta{background:var(--green)!important;color:#fff!important;border-radius:50px!important;padding:8px 18px!important;font-weight:500!important}
+.nav-cta:hover{background:var(--green2)!important}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+.hbg span{width:22px;height:1.5px;background:var(--black);display:block}
+.mob{display:none;position:fixed;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 24px 20px;z-index:998;flex-direction:column}
+.mob.open{display:flex}
+.mob a{padding:13px 0;font-size:.9rem;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border)}
+.mob .mc{margin-top:14px;background:var(--green);color:#fff!important;padding:14px;border-radius:50px;text-align:center;font-weight:500!important;border-bottom:none!important}
+
+/* HERO */
+.hero{margin-top:64px;padding:80px 48px 96px;display:grid;grid-template-columns:1fr 1fr;gap:48px;min-height:calc(100vh - 64px);align-items:center;max-width:1400px;margin-left:auto;margin-right:auto;margin-top:64px}
+.hero-eyebrow{font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.18em;color:var(--green);margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.hero-eyebrow::before{content:'';width:20px;height:1.5px;background:var(--green);display:inline-block}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(3rem,5.5vw,5.2rem);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--black);margin-bottom:28px}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--green)}
+.hero-desc{font-size:1rem;font-weight:300;color:var(--muted);line-height:1.85;max-width:440px;margin-bottom:40px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:56px}
+.btn-green{background:var(--green);color:#fff;padding:13px 28px;border-radius:50px;font-size:.85rem;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:all .2s}
+.btn-green:hover{background:var(--green2);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--black);padding:13px 24px;border-radius:50px;border:1.5px solid var(--border);font-size:.85rem;text-decoration:none;transition:all .2s}
+.btn-ghost:hover{border-color:var(--black)}
+.hero-alert{display:flex;align-items:flex-start;gap:12px;background:var(--green-pale);border-radius:var(--radius);padding:16px 20px;border:1px solid rgba(26,61,43,.12)}
+.alert-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px}
+.alert-text{font-size:.82rem;font-weight:400;color:var(--green);line-height:1.6}
+.alert-text strong{font-weight:600}
+.hero-stats{display:flex;gap:40px;padding-top:40px;border-top:1px solid var(--border);margin-top:40px}
+.hs-num{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:700;color:var(--black);line-height:1;letter-spacing:-.03em}
+.hs-lbl{font-size:.65rem;font-weight:400;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+.hs-div{width:1px;background:var(--border)}
+.hero-right{position:relative}
+.hero-photo{width:100%;height:560px;object-fit:cover;object-position:top;border-radius:24px;display:block}
+.hero-ph{width:100%;height:560px;border-radius:24px;background:linear-gradient(160deg,var(--sand),#ddd5c8);display:flex;align-items:center;justify-content:center;font-size:8rem}
+.hero-card{position:absolute;bottom:24px;left:24px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-radius:14px;padding:18px 22px;box-shadow:0 16px 48px rgba(0,0,0,.1)}
+.hc-top{font-size:.6rem;font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+.hc-main{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;color:var(--black);line-height:1.2}
+.hero-tag{position:absolute;top:20px;right:20px;background:var(--green);color:#fff;border-radius:50px;padding:8px 16px;font-size:.72rem;font-weight:500}
+
+/* TEAM */
+.team{padding:96px 48px;max-width:1400px;margin:0 auto}
+.sec-label{font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);margin-bottom:12px}
+.sec-h{font-family:'Fraunces',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--black);margin-bottom:8px}
+.sec-h em{font-style:italic;font-weight:300;color:var(--green)}
+.sec-sub{font-size:.92rem;font-weight:300;color:var(--muted);line-height:1.8;max-width:480px}
+.team-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:24px}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tc{background:var(--white);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);transition:all .3s}
+.tc:hover{transform:translateY(-4px);box-shadow:0 20px 56px rgba(0,0,0,.08)}
+.tc img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block}
+.tc-ph{width:100%;aspect-ratio:3/4;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:4rem}
+.tc-info{padding:20px}
+.tc-name{font-family:'Fraunces',serif;font-size:.95rem;font-weight:700;color:var(--black);margin-bottom:3px}
+.tc-role{font-size:.65rem;font-weight:500;color:var(--green);text-transform:uppercase;letter-spacing:.1em}
+
+/* LEISTUNGEN */
+.leistungen{padding:96px 48px;background:var(--sand);max-width:none}
+.leistungen-inner{max-width:1400px;margin:0 auto}
+.l-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:24px}
+.l-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lc{background:var(--white);border-radius:var(--radius);padding:32px 28px;border:1px solid var(--border);transition:all .3s}
+.lc:hover{border-color:var(--green);box-shadow:0 8px 32px rgba(26,61,43,.08);transform:translateY(-2px)}
+.lc-icon{font-size:1.8rem;margin-bottom:16px;display:block}
+.lc h3{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;color:var(--black);margin-bottom:12px;letter-spacing:-.01em}
+.lc ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.lc li{font-size:.8rem;color:var(--muted);font-weight:300;padding-left:14px;position:relative;line-height:1.5}
+.lc li::before{content:'';position:absolute;left:0;top:7px;width:4px;height:4px;background:var(--green);border-radius:50%}
+
+/* SPRECHZEITEN */
+.sprechzeiten{padding:96px 48px;max-width:1400px;margin:0 auto}
+.sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px;align-items:start}
+.sp-table{background:var(--white);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+.sp-row{display:grid;grid-template-columns:1fr 1fr;padding:18px 24px;border-bottom:1px solid var(--border);align-items:center}
+.sp-row:last-child{border-bottom:none}
+.sp-day{font-size:.85rem;font-weight:500;color:var(--black)}
+.sp-time{font-size:.82rem;color:var(--muted);font-weight:300}
+.sp-info-cards{display:flex;flex-direction:column;gap:12px}
+.sp-card{background:var(--white);border-radius:var(--radius);padding:24px;border:1px solid var(--border);display:flex;gap:14px;align-items:flex-start}
+.sp-card-icon{font-size:1.2rem;flex-shrink:0;margin-top:2px}
+.sp-card h4{font-size:.85rem;font-weight:600;color:var(--black);margin-bottom:5px}
+.sp-card p{font-size:.78rem;color:var(--muted);font-weight:300;line-height:1.6}
+
+/* TERMIN */
+.termin-sec{padding:0 48px 96px;max-width:1400px;margin:0 auto}
+.termin-box{background:var(--green);border-radius:24px;padding:64px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.tb-h{font-family:'Fraunces',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:#fff;margin-bottom:16px}
+.tb-h em{font-style:italic;font-weight:300;color:rgba(255,255,255,.6)}
+.tb-sub{font-size:.92rem;font-weight:300;color:rgba(255,255,255,.6);line-height:1.8}
+.tb-right{display:flex;flex-direction:column;gap:12px}
+.btn-white{background:#fff;color:var(--green);padding:15px 32px;border-radius:50px;font-size:.88rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center;transition:all .2s}
+.btn-white:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.tb-checks{display:flex;flex-direction:column;gap:8px}
+.tb-check{display:flex;align-items:center;gap:10px;font-size:.8rem;color:rgba(255,255,255,.65)}
+.tb-check::before{content:'✓';color:rgba(255,255,255,.5);font-weight:600;flex-shrink:0}
+
+/* FAQ */
+.faq{padding:96px 48px;background:var(--sand);max-width:none}
+.faq-inner{max-width:800px;margin:0 auto}
+.faq-list{margin-top:48px;display:flex;flex-direction:column;gap:4px}
+.faq-item{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;cursor:pointer;font-size:.9rem;font-weight:500;color:var(--black);gap:16px;user-select:none}
+.faq-q:hover{background:var(--sand)}
+.faq-icon{font-size:1.2rem;flex-shrink:0;transition:transform .3s;color:var(--muted)}
+.faq-item.open .faq-icon{transform:rotate(45deg);color:var(--green)}
+.faq-a{display:none;padding:0 24px 20px;font-size:.85rem;font-weight:300;color:var(--muted);line-height:1.8}
+.faq-item.open .faq-a{display:block}
+
+/* KONTAKT */
+.kontakt{padding:96px 48px;max-width:1400px;margin:0 auto}
+.k-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+.k-info{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.k-card{background:var(--white);border-radius:var(--radius);padding:24px;border:1px solid var(--border)}
+.k-card-icon{font-size:1.4rem;margin-bottom:10px;display:block}
+.k-card h4{font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+.k-card p,.k-card a{font-size:.88rem;color:var(--black);font-weight:300;text-decoration:none;line-height:1.6}
+.k-card a:hover{color:var(--green)}
+.k-map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+.k-map iframe{width:100%;height:260px;border:0;display:block}
+.k-map-footer{background:#fff;padding:16px 18px}
+.k-map-name{font-size:.88rem;font-weight:500;margin-bottom:2px}
+.k-map-cat{font-size:.7rem;color:var(--muted);margin-bottom:10px}
+.k-map-row{font-size:.75rem;color:var(--muted);margin-bottom:7px;display:flex;gap:5px}
+.k-map-open{display:flex;gap:6px;align-items:center;margin-bottom:12px;font-size:.72rem}
+.k-map-dot{width:6px;height:6px;background:#34a853;border-radius:50%;flex-shrink:0}
+.k-map-btn{display:flex;align-items:center;justify-content:center;gap:7px;background:#f8f9fa;border:1px solid #e5e5e5;border-radius:8px;padding:9px;font-size:.73rem;font-weight:500;color:#1a73e8;text-decoration:none}
+.k-map-btn:hover{background:#e8f0fe}
+
+/* NOTRUF */
+.notruf{background:var(--black);padding:32px 48px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.nt-title{font-family:'Fraunces',serif;font-size:.9rem;font-weight:700;color:#fff;white-space:nowrap}
+.nt-cards{display:flex;gap:10px;flex-wrap:wrap}
+.nc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 16px;text-align:center;min-width:110px}
+.nc a{text-decoration:none;color:inherit}
+.nc-num{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;color:#fff}
+.nc-lbl{font-size:.58rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-top:3px}
+
+footer{background:#080808;color:rgba(255,255,255,.3);padding:24px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.72rem}
+footer a{color:rgba(255,255,255,.3);text-decoration:none}
+footer a:hover{color:rgba(255,255,255,.55)}
+.fl{display:flex;gap:20px}
+
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{animation:up .5s .0s both}.hero h1{animation:up .5s .1s both}
+.hero-desc{animation:up .5s .2s both}.hero-btns{animation:up .5s .3s both}
+.hero-alert{animation:up .5s .35s both}.hero-stats{animation:up .5s .4s both}
+
+@media(max-width:1024px){
+  nav,.notruf,footer{padding-left:24px;padding-right:24px}
+  .nav-links{display:none}.hbg{display:flex}
+  .hero{grid-template-columns:1fr;padding:48px 24px 64px;gap:32px;min-height:auto}
+  .hero-stats{flex-wrap:wrap;gap:20px}.hs-div{display:none}
+  .hero-photo,.hero-ph{height:360px}
+  .hero-tag{display:none}
+  .team,.leistungen-inner,.sprechzeiten,.termin-sec,.kontakt{padding-left:24px;padding-right:24px}
+  .leistungen{padding-left:0;padding-right:0}
+  .faq{padding-left:0;padding-right:0}.faq-inner{padding:0 24px}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .l-grid{grid-template-columns:1fr 1fr}
+  .sp-grid{grid-template-columns:1fr}
+  .termin-box{grid-template-columns:1fr;padding:40px 32px;gap:32px}
+  .k-grid{grid-template-columns:1fr}
+  .k-info{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  nav{padding:0 16px}.hero{padding:36px 16px 56px}
+  .hero h1{font-size:2.8rem}
+  .hero-btns{flex-direction:column}.hero-btns a{width:100%;justify-content:center}
+  .hero-photo,.hero-ph{height:280px}.hero-card{display:none}
+  .team,.sprechzeiten,.termin-sec,.kontakt{padding:56px 16px}
+  .leistungen-inner,.faq-inner{padding:0 16px}
+  .leistungen,.faq{padding-top:56px;padding-bottom:56px}
+  .l-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .k-info{grid-template-columns:1fr}
+  .termin-box{padding:28px 20px}
+  .team-header,.l-header{flex-direction:column;align-items:flex-start}
+  .notruf{padding:24px 16px}.nt-cards{gap:8px}.nc{min-width:100px}
+  footer{padding:20px 16px;flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="https://www.eckehard-jakob.de/Resources/herrjakob.jpeg" onerror="this.outerHTML='<div class=nav-logo-ph>EJ</div>'">
+    <div class="nav-name">Dr. Eckehard Jakob<small>Allgemeinmedizin · Schweitenkirchen</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#team">Arzt & Team</a></li>
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#sprechzeiten">Sprechzeiten</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="tel:0844491011" class="nav-cta">Termin buchen</a></li>
+  </ul>
+  <button class="hbg" onclick="document.getElementById('m').classList.toggle('open')"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob" id="m">
+  <a href="#team" onclick="document.getElementById('m').classList.remove('open')">Arzt & Team</a>
+  <a href="#leistungen" onclick="document.getElementById('m').classList.remove('open')">Leistungen</a>
+  <a href="#sprechzeiten" onclick="document.getElementById('m').classList.remove('open')">Sprechzeiten</a>
+  <a href="#faq" onclick="document.getElementById('m').classList.remove('open')">FAQ</a>
+  <a href="#kontakt" onclick="document.getElementById('m').classList.remove('open')">Kontakt</a>
+  <a href="tel:0844491011" class="mc">Termin buchen</a>
+</div>
+
+<!-- HERO -->
+<div style="background:var(--bg)">
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">Hausarztpraxis in Schweitenkirchen</div>
+    <h1>Ihre Gesundheit<br>in <em>besten</em><br>Händen</h1>
+    <p class="hero-desc">Willkommen in der Praxis Dr. Eckehard Jakob. Ihr Facharzt für Allgemeinmedizin in Schweitenkirchen – persönlich, kompetent und seit 1994 für Sie da.</p>
+    <div class="hero-btns">
+      <a href="tel:0844491011" class="btn-green">Termin vereinbaren →</a>
+      <a href="tel:0844491011" class="btn-ghost">📞 08444 – 91011</a>
+    </div>
+    <div class="hero-alert">
+      <div class="alert-icon">🕐</div>
+      <div class="alert-text"><strong>Telefonische Terminabsprache:</strong> Hilft uns, Ihre Wartezeiten zu minimieren. In dringenden Fällen auch ohne Termin willkommen.</div>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hs-num">1994</div><div class="hs-lbl">In Schweitenkirchen</div></div>
+      <div class="hs-div"></div>
+      <div><div class="hs-num">30+</div><div class="hs-lbl">Jahre Erfahrung</div></div>
+      <div class="hs-div"></div>
+      <div><div class="hs-num">4</div><div class="hs-lbl">Personen im Team</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-photo" src="https://www.eckehard-jakob.de/Resources/herrjakob.jpeg" alt="Dr. Eckehard Jakob" onerror="this.outerHTML='<div class=hero-ph>👨‍⚕️</div>'">
+    <div class="hero-card"><div class="hc-top">Facharzt für</div><div class="hc-main">Allgemein­medizin</div></div>
+    <div class="hero-tag">Seit 1994</div>
+  </div>
+</div>
+</div>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="team-header">
+    <div>
+      <div class="sec-label">Unser Team</div>
+      <h2 class="sec-h">Ihr Arzt &<br><em>sein Team</em></h2>
+    </div>
+    <p class="sec-sub">Kompetent, einfühlsam und immer für Sie da — wir nehmen uns Zeit für Ihre Anliegen.</p>
+  </div>
+  <div class="team-grid">
+    <div class="tc"><img src="https://www.eckehard-jakob.de/Resources/herrjakob.jpeg" alt="Dr. Jakob" onerror="this.outerHTML='<div class=tc-ph>👨‍⚕️</div>'"><div class="tc-info"><div class="tc-name">Dr. Eckehard Jakob</div><div class="tc-role">Facharzt für Allgemeinmedizin</div></div></div>
+    <div class="tc"><img src="https://www.eckehard-jakob.de/Resources/frauschauer.jpeg" alt="Frau Schauer" onerror="this.outerHTML='<div class=tc-ph>👩</div>'"><div class="tc-info"><div class="tc-name">Frau Schauer</div><div class="tc-role">Med. Fachangestellte</div></div></div>
+    <div class="tc"><img src="https://www.eckehard-jakob.de/Resources/frauschrottt.jpeg" alt="Frau Schrott" onerror="this.outerHTML='<div class=tc-ph>👩</div>'"><div class="tc-info"><div class="tc-name">Frau Schrott</div><div class="tc-role">Med. Fachangestellte</div></div></div>
+    <div class="tc"><img src="https://www.eckehard-jakob.de/Resources/img1163.jpeg" alt="Frau Hengst" onerror="this.outerHTML='<div class=tc-ph>👩</div>'"><div class="tc-info"><div class="tc-name">Frau Hengst</div><div class="tc-role">Med. Fachangestellte</div></div></div>
+  </div>
+</section>
+
+<!-- LEISTUNGEN -->
+<div class="leistungen" id="leistungen">
+<div class="leistungen-inner">
+  <div class="l-header">
+    <div>
+      <div class="sec-label">Unsere Leistungen</div>
+      <h2 class="sec-h">Wir sind<br><em>für Sie da</em></h2>
+    </div>
+    <p class="sec-sub">Von der Vorsorge bis zur Akutbehandlung — ein breites Spektrum moderner Medizin.</p>
+  </div>
+  <div class="l-grid">
+    <div class="lc"><span class="lc-icon">🏠</span><h3>Allgemeinmedizin</h3><ul><li>Familienmedizin</li><li>Akute & chronische Erkrankungen</li><li>Hausbesuche</li><li>Alten- & Pflegeheimbesuche</li></ul></div>
+    <div class="lc"><span class="lc-icon">🫀</span><h3>Herzkreislauf-Diagnostik</h3><ul><li>EKG & Belastungs-EKG</li><li>24h-EKG</li><li>Langzeit-Blutdruckmessung</li><li>DMP Herzinsuffizienz & KHK</li></ul></div>
+    <div class="lc"><span class="lc-icon">🔬</span><h3>Innere Medizin</h3><ul><li>Labordiagnostik</li><li>Lungenfunktionstest</li><li>Diabetikerbetreuung (DMP)</li><li>DMP Asthma & COPD</li></ul></div>
+    <div class="lc"><span class="lc-icon">🛡️</span><h3>Gesundheitsvorsorge</h3><ul><li>Check-Up & Krebsvorsorge</li><li>Hautkrebs-Screening</li><li>Vorsorge U2–U11</li><li>Impfungen & Reisemedizin</li></ul></div>
+    <div class="lc"><span class="lc-icon">🔧</span><h3>Chirurgie</h3><ul><li>Kleinchirurgische Eingriffe</li><li>Wundversorgung</li><li>Hautveränderungen entfernen</li><li>Operationsvorbereitung</li></ul></div>
+    <div class="lc"><span class="lc-icon">🌿</span><h3>Weitere Leistungen</h3><ul><li>Psychosomatik & Schmerztherapie</li><li>Palliativmedizin</li><li>Führerscheinuntersuchung*</li><li>Atteste & Gutachten*</li></ul></div>
+  </div>
+  <p style="font-size:.72rem;color:var(--muted);margin-top:16px">* Kostenpflichtige IGeL-Leistungen</p>
+</div>
+</div>
+
+<!-- SPRECHZEITEN -->
+<section class="sprechzeiten" id="sprechzeiten">
+  <div class="sec-label">Sprechzeiten</div>
+  <h2 class="sec-h">Wann Sie<br><em>uns erreichen</em></h2>
+  <div class="sp-grid">
+    <div class="sp-table">
+      <div class="sp-row"><span class="sp-day">Montag</span><span class="sp-time">08:00 – 12:00 Uhr</span></div>
+      <div class="sp-row"><span class="sp-day">Dienstag</span><span class="sp-time">08:00 – 11:00 · 16:00 – 18:00 Uhr</span></div>
+      <div class="sp-row"><span class="sp-day">Mittwoch</span><span class="sp-time">08:00 – 11:00 Uhr</span></div>
+      <div class="sp-row"><span class="sp-day">Donnerstag</span><span class="sp-time">08:00 – 11:00 · 16:00 – 18:00 Uhr</span></div>
+      <div class="sp-row"><span class="sp-day">Freitag</span><span class="sp-time">08:00 – 11:00 Uhr</span></div>
+    </div>
+    <div class="sp-info-cards">
+      <div class="sp-card"><div class="sp-card-icon">📋</div><div><h4>Terminvereinbarung</h4><p>Telefonische Terminabsprache hilft uns, Ihre Wartezeiten zu koordinieren. Bitte bringen Sie Ihre Krankenversicherungskarte mit.</p></div></div>
+      <div class="sp-card"><div class="sp-card-icon">🚨</div><div><h4>Dringende Fälle</h4><p>In dringenden Fällen können Sie natürlich ohne Anmeldung in die Praxis kommen. Wir helfen Ihnen schnellstmöglich.</p></div></div>
+      <div class="sp-card"><div class="sp-card-icon">🏠</div><div><h4>Hausbesuche</h4><p>Bei medizinischer Notwendigkeit kommen wir zu Ihnen — auch regelmäßige Visiten in Alten- und Pflegeheimen.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMIN CTA -->
+<div class="termin-sec">
+  <div class="termin-box">
+    <div>
+      <h2 class="tb-h">Jetzt Termin<br><em>vereinbaren</em></h2>
+      <p class="tb-sub">Rufen Sie uns an — wir finden gemeinsam einen passenden Termin für Sie.</p>
+    </div>
+    <div class="tb-right">
+      <a href="tel:0844491011" class="btn-white">📞 08444 – 91011 anrufen</a>
+      <div class="tb-checks">
+        <div class="tb-check">Persönliche Betreuung</div>
+        <div class="tb-check">Kurze Wartezeiten bei Voranmeldung</div>
+        <div class="tb-check">Hausbesuche bei Bedarf</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq" id="faq">
+<div class="faq-inner">
+  <div class="sec-label">Häufige Fragen</div>
+  <h2 class="sec-h">Gut zu<br><em>wissen</em></h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Muss ich für einen Besuch einen Termin machen? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Wir empfehlen eine telefonische Terminabsprache, um Wartezeiten zu minimieren. In dringenden Fällen können Sie selbstverständlich auch unangemeldet in die Praxis kommen.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Nehmen Sie neue Patienten auf? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Ja, wir freuen uns über neue Patientinnen und Patienten. Bitte bringen Sie zu Ihrem Erstbesuch Ihre Versichertenkarte, einen Überblick Ihrer aktuellen Medikation und ggf. Vorbefunde mit.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Welche Versicherungen werden akzeptiert? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Wir behandeln sowohl gesetzlich als auch privat versicherte Patienten. Bitte bringen Sie zu jedem Quartal Ihre gültige Versichertenkarte mit.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Bieten Sie Hausbesuche an? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Ja. Bei Notwendigkeit kommen wir zu Ihnen nach Hause. Wir führen auch regelmäßige Visiten in Alten- und Pflegeheimen durch. Bitte melden Sie sich telefonisch an.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Was tue ich im Notfall außerhalb der Sprechzeiten? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Wenden Sie sich an den ärztlichen Bereitschaftsdienst unter 116 117 oder im Notfall an den Rettungsdienst unter 112.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Gibt es Parkplätze bei der Praxis? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Die Praxis befindet sich in der Hauptstraße 32 in Schweitenkirchen. Parkplätze sind in der Umgebung verfügbar.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- KONTAKT -->
+<section class="kontakt" id="kontakt">
+  <div class="sec-label">Kontakt & Anfahrt</div>
+  <h2 class="sec-h">So finden<br><em>Sie uns</em></h2>
+  <div class="k-grid">
+    <div>
+      <div class="k-info" style="margin-bottom:16px">
+        <div class="k-card"><span class="k-card-icon">📍</span><h4>Adresse</h4><p>Hauptstraße 32<br>85301 Schweitenkirchen</p></div>
+        <div class="k-card"><span class="k-card-icon">📞</span><h4>Telefon</h4><a class="k-card" href="tel:0844491011" style="display:block;background:none;border:none;padding:0;text-decoration:none">08444 – 91011</a></div>
+        <div class="k-card"><span class="k-card-icon">📠</span><h4>Fax</h4><p>08444 – 91013</p></div>
+        <div class="k-card"><span class="k-card-icon">🏠</span><h4>Hausbesuche</h4><p>Bei medizinischer Notwendigkeit — bitte telefonisch anmelden.</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="k-map">
+        <iframe src="https://www.google.com/maps?q=Hauptstraße+32,+85301+Schweitenkirchen&output=embed" allowfullscreen loading="lazy"></iframe>
+        <div class="k-map-footer">
+          <div class="k-map-name">Praxis Dr. Eckehard Jakob</div>
+          <div class="k-map-cat">Allgemeinmedizin · Schweitenkirchen</div>
+          <div class="k-map-row">📍 Hauptstraße 32, 85301 Schweitenkirchen</div>
+          <div class="k-map-row">📞 08444 – 91011</div>
+          <div class="k-map-open"><div class="k-map-dot"></div><span style="color:#34a853;font-weight:500">Heute geöffnet</span><span style="color:#888;margin-left:4px">· 08:00 – 12:00 Uhr</span></div>
+          <a href="https://maps.google.com/?q=Hauptstraße+32,+85301+Schweitenkirchen" target="_blank" class="k-map-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#1a73e8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            In Google Maps öffnen
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="notruf">
+  <div class="nt-title">Notfallnummern</div>
+  <div class="nt-cards">
+    <div class="nc"><a href="tel:112"><div class="nc-num">112</div><div class="nc-lbl">Rettungsdienst</div></a></div>
+    <div class="nc"><a href="tel:116117"><div class="nc-num">116 117</div><div class="nc-lbl">Bereitschaftsdienst</div></a></div>
+    <div class="nc"><a href="tel:08919240"><div class="nc-num">089–19240</div><div class="nc-lbl">Giftnotruf Bayern</div></a></div>
+    <div class="nc"><a href="tel:08001110111"><div class="nc-num">0800 111 0 111</div><div class="nc-lbl">Telefonseelsorge</div></a></div>
+  </div>
+</div>
+
+<footer>
+  <div>© 2025 Praxis Dr. Eckehard Jakob · Allgemeinmedizin Schweitenkirchen</div>
+  <div class="fl">
+    <a href="https://www.eckehard-jakob.de/impressum.html" target="_blank">Impressum</a>
+    <a href="https://www.eckehard-jakob.de/datenschutz.html" target="_blank">Datenschutz</a>
+    <span style="color:rgba(255,255,255,.15)">Designed by SMY Agency</span>
+  </div>
+</footer>
+
+</body>
+</html>
